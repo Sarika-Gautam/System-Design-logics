@@ -10,3 +10,45 @@ services:
     build: ./backend/gateway
     env_file:
       - ./backend/gateway/.env
+    enviornment:
+      - SERVER_NAME=pehla gateway
+    ports:
+      - 8001:8000
+
+  gateway2:
+    build: ./backend/gateway
+    env_file:
+      - ./backend/gateway/.env
+    enviornment:
+      - SERVER_NAME=pehla gateway
+    ports:
+      - 8002:8000
+  gateway3:
+    build: ./backend/gateway
+    env_file:
+      - ./backend/gateway/.env
+    enviornment:
+      - SERVER_NAME=pehla gateway
+    ports:
+      - 8003:8000
+
+  auth-service:
+    build: ./backend/services/auth
+    env_file:
+      - ./backend/services/auth
+    ports:
+      - 5001:8001
+
+  order-service:
+    build: ./backend/services/auth
+    env_file:
+      - ./backend/services/auth
+    ports:
+      - 5002:8002
+
+  product-service:
+    build: ./backend/services/auth
+    env_file:
+      - ./backend/services/auth
+    ports:
+      - 5003:8003
