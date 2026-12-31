@@ -7,7 +7,7 @@ const port = process.env.PORT || 5000
 const app = express()
 app.use(express.json())
 app.get("/",(req,res)=>{
-    return res.status(200).json({message:"hello from backend or gateway"})
+    return res.status(200).json({message:`hello from ${process.env.SERVER_NAME}`})
 })
 
 app.use("/auth",proxy("http://localhost:8001"))
